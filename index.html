@@ -5,22 +5,55 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>全市场全职交易员｜每日 & 每周宏观数据监控表</title>
 <style>
-:root{--bg:#0b1020;--card:#11182b;--card2:#151e34;--text:#e8edf7;--muted:#9aa7bd;--line:#26324b;--green:#57d39b;--yellow:#f2c96d;--red:#ff7185;--blue:#72a7ff}
-*{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,"Noto Sans SC","Microsoft YaHei",Arial,sans-serif;line-height:1.55}
+:root{--bg:#0b1020;--card:#11182b;--card2:#151e34;--text:#e8edf7;--muted:#9aa7bd;--line:#26324b;--green:#57d39b;--yellow:#f2c96d;--red:#ff7185;--blue:#72a7ff;--core:#ff9f43}
+*{box-sizing:border-box} html{scroll-behavior:smooth} body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,"Noto Sans SC","Microsoft YaHei",Arial,sans-serif;line-height:1.55}
 .wrap{max-width:1450px;margin:auto;padding:28px}
 h1{font-size:30px;margin:0 0 8px}.sub{color:var(--muted);margin-bottom:25px}
-.nav{position:sticky;top:0;z-index:10;background:rgba(11,16,32,.94);backdrop-filter:blur(10px);padding:12px 0;border-bottom:1px solid var(--line);margin-bottom:22px}
-.nav a{color:var(--blue);text-decoration:none;margin-right:18px;font-size:14px}
-section{margin:28px 0 40px} h2{font-size:22px;border-left:4px solid var(--blue);padding-left:10px}
-h3{font-size:17px;margin-top:24px}
+
+/* 导航与搜索 */
+.nav{position:sticky;top:0;z-index:10;background:rgba(11,16,32,.96);backdrop-filter:blur(10px);padding:12px 0;border-bottom:1px solid var(--line);margin-bottom:12px}
+.nav a{color:var(--blue);text-decoration:none;margin-right:18px;font-size:14px;transition:color .2s}.nav a:hover{color:var(--green)}
+.search-box{width:100%;padding:10px 14px;background:var(--card);border:1px solid var(--line);border-radius:8px;color:var(--text);font-size:14px;margin-top:12px;outline:none;transition:border-color .2s}
+.search-box:focus{border-color:var(--blue)}
+.search-box::placeholder{color:var(--muted)}
+
+section{margin:28px 0 40px; scroll-margin-top: 80px;} /* 防止sticky nav遮挡标题 */
+h2{font-size:22px;border-left:4px solid var(--blue);padding-left:10px}
+h3{font-size:17px;margin-top:24px;color:var(--muted)}
 .note{background:var(--card);border:1px solid var(--line);padding:14px 16px;border-radius:10px;color:#cbd5e6}
-table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
-th{background:var(--card2);text-align:left;color:#c8d3e6;font-size:13px}
+
+/* 表格样式 */
+.table-responsive{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:10px;border:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;background:var(--card);min-width:800px}
+th{background:var(--card2);text-align:left;color:#c8d3e6;font-size:13px;white-space:nowrap}
 th,td{padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top;font-size:13px}
-tr:last-child td{border-bottom:0} a{color:var(--blue);text-decoration:none} a:hover{text-decoration:underline}
-.badge{display:inline-block;padding:2px 7px;border-radius:12px;font-size:11px;margin-right:5px}
-.daily{background:#173b32;color:var(--green)} .weekly{background:#3b3218;color:var(--yellow)} .event{background:#3d1d28;color:var(--red)}
-.small{color:var(--muted);font-size:12px}.priority{font-weight:700}.footer{color:var(--muted);font-size:12px;margin-top:30px}
+tr:last-child td{border-bottom:0} tr:hover{background:rgba(114,167,255,0.05)}
+a{color:var(--blue);text-decoration:none} a:hover{text-decoration:underline}
+
+/* 徽章与工具 */
+.badge{display:inline-block;padding:2px 7px;border-radius:12px;font-size:11px;margin-right:5px;font-weight:600}
+.daily{background:#173b32;color:var(--green)} .weekly{background:#3b3218;color:var(--yellow)} .event{background:#3d1d28;color:var(--red)} .core{background:rgba(255,159,67,0.15);color:var(--core)}
+.small{color:var(--muted);font-size:12px}
+.footer{color:var(--muted);font-size:12px;margin-top:30px;padding-top:20px;border-top:1px solid var(--line)}
+
+/* 打卡复选框样式 */
+.check-col{width:40px;text-align:center}
+.custom-checkbox{width:18px;height:18px;cursor:pointer;accent-color:var(--green)}
+.reset-btn{background:var(--card2);color:var(--muted);border:1px solid var(--line);padding:4px 10px;border-radius:6px;font-size:12px;cursor:pointer;margin-left:10px;transition:all .2s}
+.reset-btn:hover{color:var(--text);border-color:var(--blue)}
+
+/* 打印优化 */
+@media print {
+  body{background:#fff;color:#000}
+  .nav, .search-box, .reset-btn, .check-col{display:none !important}
+  .note, table, th, td{border-color:#ccc;color:#000;background:#fff}
+  th{background:#f0f0f0}
+  a{color:#000;text-decoration:underline}
+  a[href]::after{content:" (" attr(href) ")";font-size:10px;color:#666}
+  .table-responsive{overflow:visible;border:none}
+  table{min-width:100%}
+  section{scroll-margin-top: 0}
+}
 </style>
 </head>
 <body>
@@ -29,7 +62,10 @@ tr:last-child td{border-bottom:0} a{color:var(--blue);text-decoration:none} a:ho
 <div class="sub">目标：用最少的数据判断 Growth、Inflation、Liquidity、Financial Conditions、Risk、Positioning，并把结论映射到 BTC、美股、A股、港股、债券、黄金、原油、工业金属和美元。</div>
 
 <div class="nav">
-<a href="#daily">每日</a><a href="#weekly">每周</a><a href="#monthly">月度/事件</a><a href="#assets">资产映射</a><a href="#workflow">执行流程</a>
+  <div>
+    <a href="#daily">每日</a><a href="#weekly">每周</a><a href="#monthly">月度/事件</a><a href="#assets">资产映射</a><a href="#workflow">执行流程</a>
+  </div>
+  <input type="text" id="globalSearch" class="search-box" placeholder="🔍 实时搜索指标、资产或逻辑 (例如: BTC, Yield, 流动性, 衰退)...">
 </div>
 
 <div class="note">
@@ -38,71 +74,54 @@ tr:last-child td{border-bottom:0} a{color:var(--blue);text-decoration:none} a:ho
 
 <section id="daily">
 <h2>一、每日必须看</h2>
+<div class="table-responsive">
 <table>
-<thead><tr><th>数据</th><th>数据说明</th><th>主要用途</th><th>链接</th></tr></thead>
+<thead><tr><th>数据</th><th>数据说明</th><th>主要用途</th><th>发布/更新时间</th><th>链接</th></tr></thead>
 <tbody>
-<tr><td class="priority">DXY / 美元指数</td><td>美元相对主要货币强弱。全球美元金融条件的重要价格变量。</td><td>美元上升通常压制黄金、新兴市场、BTC等美元计价风险资产。</td><td><a href="https://www.tradingview.com/symbols/TVC-DXY/" target="_blank">TradingView DXY</a></td></tr>
-<tr><td class="priority">US 10Y Yield</td><td>美国10年期国债收益率，代表长期无风险利率和期限溢价的重要组成。</td><td>观察估值压力、债券趋势、增长/通胀预期。</td><td><a href="https://fred.stlouisfed.org/series/DGS10" target="_blank">FRED DGS10</a></td></tr>
-<tr><td class="priority">10Y Real Yield</td><td>美国10年期TIPS实际收益率，近似观察真实资金机会成本。</td><td>黄金、BTC、高估值成长股的重要宏观变量。</td><td><a href="https://fred.stlouisfed.org/series/DFII10" target="_blank">FRED DFII10</a></td></tr>
-<tr><td class="priority">VIX</td><td>标普500隐含波动率，常被称为市场恐慌指数。</td><td>判断风险厌恶是否突然上升；结合信用利差比单独看VIX更可靠。</td><td><a href="https://www.tradingview.com/symbols/CBOE-VIX/" target="_blank">TradingView VIX</a></td></tr>
-<tr><td class="priority">S&P 500 / Nasdaq / Russell 2000</td><td>分别代表大盘、成长科技和美国小盘风险偏好。</td><td>观察市场主趋势及“宽度/风险偏好”变化。</td><td><a href="https://www.tradingview.com/markets/stocks-usa/indices/" target="_blank">TradingView US Indices</a></td></tr>
-<tr><td>US 2Y Yield</td><td>2年期美债收益率，对政策利率预期较敏感。</td><td>观察Fed路径、短端利率冲击。</td><td><a href="https://fred.stlouisfed.org/series/DGS2" target="_blank">FRED DGS2</a></td></tr>
-<tr><td>10Y-2Y Spread</td><td>长短端利差，常用于观察利率周期和衰退风险。</td><td>重点看趋势和快速变化，而非单个数值。</td><td><a href="https://fred.stlouisfed.org/series/T10Y2Y" target="_blank">FRED T10Y2Y</a></td></tr>
-<tr><td>HY Credit Spread</td><td>高收益债与国债/同期限基准之间的信用利差。</td><td>判断信用风险和Risk-On/Risk-Off，是比VIX更重要的中期风险指标之一。</td><td><a href="https://fred.stlouisfed.org/series/BAMLH0A0HYM2" target="_blank">FRED HY OAS</a></td></tr>
-<tr><td>Gold</td><td>黄金价格。</td><td>观察实际利率、美元、避险和央行需求的综合结果。</td><td><a href="https://www.tradingview.com/symbols/XAUUSD/" target="_blank">TradingView XAUUSD</a></td></tr>
-<tr><td>WTI Oil</td><td>美国WTI原油价格。</td><td>观察全球需求、能源周期及通胀冲击。</td><td><a href="https://www.tradingview.com/symbols/NYMEX-CL1%21/" target="_blank">TradingView WTI</a></td></tr>
-<tr><td>Copper</td><td>铜价，周期敏感的工业金属。</td><td>观察制造业、基建、电气化和中国需求。</td><td><a href="https://www.tradingview.com/symbols/COMEX-HG1%21/" target="_blank">TradingView Copper</a></td></tr>
-<tr><td>BTC</td><td>BTC现货/永续价格、成交量和波动。</td><td>最终风险资产核心；结合宏观环境判断趋势是否有宏观支持。</td><td><a href="https://www.tradingview.com/symbols/BTCUSD/" target="_blank">TradingView BTCUSD</a></td></tr>
+<tr><td><span class="badge core">核心</span> DXY / 美元指数</td><td>美元相对主要货币强弱。全球美元金融条件的重要价格变量。</td><td>美元上升通常压制黄金、新兴市场、BTC等美元计价风险资产。</td><td class="small">实时</td><td><a href="https://www.tradingview.com/symbols/TVC-DXY/" target="_blank" rel="noopener noreferrer">TradingView DXY</a></td></tr>
+<tr><td><span class="badge core">核心</span> US 10Y Yield</td><td>美国10年期国债收益率，代表长期无风险利率和期限溢价的重要组成。</td><td>观察估值压力、债券趋势、增长/通胀预期。</td><td class="small">实时</td><td><a href="https://fred.stlouisfed.org/series/DGS10" target="_blank" rel="noopener noreferrer">FRED DGS10</a></td></tr>
+<tr><td><span class="badge core">核心</span> 10Y Real Yield</td><td>美国10年期TIPS实际收益率，近似观察真实资金机会成本。</td><td>黄金、BTC、高估值成长股的重要宏观变量。</td><td class="small">实时</td><td><a href="https://fred.stlouisfed.org/series/DFII10" target="_blank" rel="noopener noreferrer">FRED DFII10</a></td></tr>
+<tr><td><span class="badge core">核心</span> VIX</td><td>标普500隐含波动率，常被称为市场恐慌指数。</td><td>判断风险厌恶是否突然上升；结合信用利差比单独看VIX更可靠。</td><td class="small">实时</td><td><a href="https://www.tradingview.com/symbols/CBOE-VIX/" target="_blank" rel="noopener noreferrer">TradingView VIX</a></td></tr>
+<tr><td>HY Credit Spread</td><td>高收益债与国债/同期限基准之间的信用利差。</td><td>判断信用风险和Risk-On/Risk-Off，是比VIX更重要的中期风险指标之一。</td><td class="small">每日收盘后</td><td><a href="https://fred.stlouisfed.org/series/BAMLH0A0HYM2" target="_blank" rel="noopener noreferrer">FRED HY OAS</a></td></tr>
+<tr><td>BTC</td><td>BTC现货/永续价格、成交量和波动。</td><td>最终风险资产核心；结合宏观环境判断趋势是否有宏观支持。</td><td class="small">7x24小时</td><td><a href="https://www.tradingview.com/symbols/BTCUSD/" target="_blank" rel="noopener noreferrer">TradingView BTCUSD</a></td></tr>
 </tbody>
 </table>
+</div>
 </section>
 
 <section id="weekly">
 <h2>二、每周重点看</h2>
+<div class="table-responsive">
 <table>
-<thead><tr><th>数据</th><th>数据说明</th><th>主要用途</th><th>链接</th></tr></thead>
+<thead><tr><th>数据</th><th>数据说明</th><th>主要用途</th><th>发布/更新时间</th><th>链接</th></tr></thead>
 <tbody>
-<tr><td class="priority">Global Liquidity</td><td>综合主要央行资产负债表/货币供应等构成的全球流动性代理。</td><td>判断风险资产中期“水位”。重点看YoY、3M/6M趋势和拐点。</td><td><a href="https://en.macromicro.me/charts/106427/Global-Liquidity-Proxy" target="_blank">MacroMicro Global Liquidity Proxy</a></td></tr>
-<tr><td class="priority">NFCI</td><td>Chicago Fed National Financial Conditions Index，综合货币市场、债券、股票和银行体系金融条件。</td><td>判断美国金融条件是收紧还是宽松。</td><td><a href="https://fred.stlouisfed.org/series/NFCI" target="_blank">FRED NFCI</a></td></tr>
-<tr><td>ANFCI</td><td>Adjusted NFCI，在NFCI基础上调整经济活动和通胀相关影响。</td><td>用于确认金融条件变化是否独立于宏观基本面。</td><td><a href="https://fred.stlouisfed.org/series/ANFCI" target="_blank">FRED ANFCI</a></td></tr>
-<tr><td class="priority">China Credit Impulse</td><td>中国新增信贷/融资流量相对于GDP的变化速度，常用于观察中国信用周期。</td><td>对中国资产、商品、亚洲制造业和全球周期有重要中期参考价值。</td><td><a href="https://en.macromicro.me/spotlights/140/key-chart-a-picture-to-understand-the-relationship-between-china-s-credit-pulse-and-manufacturing-cycle" target="_blank">MacroMicro China Credit Impulse</a></td></tr>
-<tr><td class="priority">Global Manufacturing Cycle</td><td>MacroMicro综合全球PMI、OECD CLI、贸易、零售、库存等形成的周期指标。</td><td>判断全球处于Recovery/Expansion/Downturn/Destocking的哪个阶段。</td><td><a href="https://en.macromicro.me/collections/3261/sector-industrial/47492/mm-manufacturing-cycle-index" target="_blank">MacroMicro Manufacturing Cycle</a></td></tr>
-<tr><td>Global PMI Diffusion</td><td>全球PMI扩散程度，观察PMI超过/低于50的经济体广度。</td><td>确认全球制造业周期是否广泛，而不是单一国家驱动。</td><td><a href="https://en.macromicro.me/collections/3261/sector-industrial/46503/pmi-diffusion-index" target="_blank">MacroMicro Global PMI</a></td></tr>
-<tr><td>BDI</td><td>干散货海运运价指数，反映铁矿石、煤炭、粮食等海运需求与船舶供给。</td><td>辅助观察实体商品贸易和周期，不宜单独作为经济增长指标。</td><td><a href="https://www.tradingview.com/symbols/INDEX-BDI/" target="_blank">TradingView BDI</a></td></tr>
-<tr><td class="priority">Copper/Gold Ratio</td><td>铜价/金价比值，是典型的增长 vs 避险/实际利率周期代理。</td><td>观察全球Risk-On/Risk-Off和增长预期变化。</td><td><a href="https://en.macromicro.me/charts/15943/copper-gold-ratio" target="_blank">MacroMicro Copper/Gold</a></td></tr>
-<tr><td>Central Bank Rate-Cut Cycle</td><td>全球央行最近一次行动中，降息央行相对于加息央行的比例变化。</td><td>判断全球货币政策是否进入宽松/紧缩阶段。</td><td><a href="https://en.macromicro.me/collections/20933/global-stock-market/99941/acwi-vs-net-pct-of-cbs-last-move-was-a-rate-cut" target="_blank">MacroMicro Global Rate-Cut Cycle</a></td></tr>
-<tr><td>US M2</td><td>美国广义货币供应量。</td><td>观察美元体系流动性的大方向；重点看同比和趋势。</td><td><a href="https://fred.stlouisfed.org/series/M2SL" target="_blank">FRED M2SL</a></td></tr>
-<tr><td>Fed Balance Sheet</td><td>美联储总资产，反映央行资产负债表规模。</td><td>结合TGA/RRP和银行准备金理解美国净流动性。</td><td><a href="https://fred.stlouisfed.org/series/WALCL" target="_blank">FRED WALCL</a></td></tr>
-<tr><td>TGA</td><td>美国财政部在Fed的General Account余额。</td><td>TGA上升通常抽走银行体系流动性；下降通常释放流动性。</td><td><a href="https://fred.stlouisfed.org/series/WTREGEN" target="_blank">FRED WTREGEN</a></td></tr>
-<tr><td>ON RRP</td><td>美联储隔夜逆回购工具余额。</td><td>观察此前吸收的流动性缓冲是否正在消耗。</td><td><a href="https://fred.stlouisfed.org/series/RRPONTSYD" target="_blank">FRED RRPONTSYD</a></td></tr>
-<tr><td>ETF / Fund Flows</td><td>主要ETF、基金和加密ETF资金流。</td><td>观察真实资金是否确认价格趋势，尤其适用于BTC和美股。</td><td><a href="https://farside.co.uk/btc/" target="_blank">Farside BTC ETF Flows</a></td></tr>
-<tr><td>BTC Open Interest</td><td>期货/永续未平仓合约规模。</td><td>判断杠杆是否堆积，结合价格和Funding识别拥挤交易。</td><td><a href="https://www.coinglass.com/open-interest" target="_blank">CoinGlass OI</a></td></tr>
-<tr><td>BTC Funding</td><td>永续合约资金费率。</td><td>判断多空杠杆偏向和拥挤程度。</td><td><a href="https://www.coinglass.com/funding" target="_blank">CoinGlass Funding</a></td></tr>
+<tr><td><span class="badge core">核心</span> Global Liquidity</td><td>综合主要央行资产负债表/货币供应等构成的全球流动性代理。</td><td>判断风险资产中期“水位”。重点看YoY、3M/6M趋势和拐点。</td><td class="small">每周更新</td><td><a href="https://en.macromicro.me/charts/106427/Global-Liquidity-Proxy" target="_blank" rel="noopener noreferrer">MacroMicro Liquidity</a></td></tr>
+<tr><td><span class="badge core">核心</span> China Credit Impulse</td><td>中国新增信贷/融资流量相对于GDP的变化速度，常用于观察中国信用周期。</td><td>对中国资产、商品、亚洲制造业和全球周期有重要中期参考价值。</td><td class="small">每月中旬</td><td><a href="https://en.macromicro.me/spotlights/140/key-chart-a-picture-to-understand-the-relationship-between-china-s-credit-pulse-and-manufacturing-cycle" target="_blank" rel="noopener noreferrer">MacroMicro Credit Pulse</a></td></tr>
+<tr><td>Stablecoin Market Cap</td><td>USDT/USDC 等主要稳定币总市值净增发/赎回。</td><td>加密市场最真实的底层边际流动性，往往领先于传统 ETF 资金流。</td><td class="small">每日/周</td><td><a href="https://defillama.com/stablecoins" target="_blank" rel="noopener noreferrer">DefiLlama Stablecoins</a></td></tr>
+<tr><td>Treasury QRA / TGA</td><td>美国财政部季度再融资公告及一般账户余额。</td><td>长端美债供给冲击及银行体系准备金流动性抽水/放水效应。</td><td class="small">每季度初/每日</td><td><a href="https://fred.stlouisfed.org/series/WTREGEN" target="_blank" rel="noopener noreferrer">FRED WTREGEN</a></td></tr>
+<tr><td>BTC Open Interest & Funding</td><td>期货/永续未平仓合约规模及资金费率。</td><td>判断杠杆是否堆积，结合价格和Funding识别拥挤交易。</td><td class="small">实时</td><td><a href="https://www.coinglass.com/open-interest" target="_blank" rel="noopener noreferrer">CoinGlass OI</a></td></tr>
 </tbody>
 </table>
+</div>
 </section>
 
 <section id="monthly">
 <h2>三、月度 / 重要数据日重点看</h2>
+<div class="table-responsive">
 <table>
-<thead><tr><th>数据</th><th>数据说明</th><th>主要用途</th><th>链接</th></tr></thead>
+<thead><tr><th>数据</th><th>数据说明</th><th>主要用途</th><th>发布/更新时间</th><th>链接</th></tr></thead>
 <tbody>
-<tr><td class="priority">US CPI / Core CPI</td><td>消费者价格通胀，核心CPI剔除食品和能源。</td><td>判断Fed降息空间、实际利率和风险资产估值。</td><td><a href="https://www.bls.gov/cpi/" target="_blank">BLS CPI</a></td></tr>
-<tr><td class="priority">US PCE / Core PCE</td><td>Fed更重视的通胀指标之一。</td><td>判断货币政策路径。</td><td><a href="https://www.bea.gov/data/personal-consumption-expenditures-price-index" target="_blank">BEA PCE</a></td></tr>
-<tr><td class="priority">US Nonfarm Payrolls</td><td>非农就业、失业率、平均时薪等。</td><td>判断劳动力市场和衰退/再通胀风险。</td><td><a href="https://www.bls.gov/ces/" target="_blank">BLS Employment</a></td></tr>
-<tr><td class="priority">US ISM Manufacturing / Services</td><td>美国制造业/服务业景气调查。</td><td>判断美国增长周期及通胀压力。</td><td><a href="https://www.ismworld.org/supply-management-news-and-reports/reports/ism-report-on-business/" target="_blank">ISM Reports</a></td></tr>
-<tr><td>Global PMI</td><td>主要经济体PMI综合。</td><td>确认全球增长周期。</td><td><a href="https://en.macromicro.me/collections/3261/sector-industrial/46503/pmi-diffusion-index" target="_blank">MacroMicro</a></td></tr>
-<tr><td>China PMI</td><td>中国制造业/非制造业PMI。</td><td>判断中国增长、政策和商品周期。</td><td><a href="https://www.stats.gov.cn/sj/zxfb/" target="_blank">国家统计局</a></td></tr>
-<tr><td>China Social Financing / Credit</td><td>社会融资规模、新增人民币贷款等。</td><td>观察中国信用周期和政策传导。</td><td><a href="https://www.pbc.gov.cn/diaochatongjisi/116219/116319/index.html" target="_blank">中国人民银行</a></td></tr>
-<tr><td>FOMC</td><td>Fed利率决议、点阵图、声明和新闻发布会。</td><td>全球风险资产最重要的政策事件之一。</td><td><a href="https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm" target="_blank">Fed FOMC Calendar</a></td></tr>
-<tr><td>ECB / BOJ / PBoC</td><td>主要央行政策和流动性操作。</td><td>观察全球货币政策同步/背离。</td><td><a href="https://www.ecb.europa.eu/press/calendars/mgc/html/index.en.html" target="_blank">ECB</a> · <a href="https://www.boj.or.jp/en/mopo/mpmsche_minu/index.htm" target="_blank">BOJ</a> · <a href="https://www.pbc.gov.cn/" target="_blank">PBoC</a></td></tr>
-<tr><td>Yield Curve / Recession Indicators</td><td>收益率曲线、Sahm Rule等。</td><td>判断美国衰退概率和周期拐点。</td><td><a href="https://fred.stlouisfed.org/series/SAHMREALTIME" target="_blank">FRED Sahm Rule</a></td></tr>
+<tr><td><span class="badge core">核心</span> US CPI / Core CPI</td><td>消费者价格通胀，核心CPI剔除食品和能源。</td><td>判断Fed降息空间、实际利率和风险资产估值。</td><td class="small">每月中旬</td><td><a href="https://www.bls.gov/cpi/" target="_blank" rel="noopener noreferrer">BLS CPI</a></td></tr>
+<tr><td><span class="badge core">核心</span> US Nonfarm Payrolls</td><td>非农就业、失业率、平均时薪等。</td><td>判断劳动力市场和衰退/再通胀风险。</td><td class="small">每月第一个周五</td><td><a href="https://www.bls.gov/ces/" target="_blank" rel="noopener noreferrer">BLS Employment</a></td></tr>
+<tr><td>FOMC</td><td>Fed利率决议、点阵图、声明和新闻发布会。</td><td>全球风险资产最重要的政策事件之一。</td><td class="small">每6周一次</td><td><a href="https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm" target="_blank" rel="noopener noreferrer">Fed FOMC Calendar</a></td></tr>
 </tbody>
 </table>
+</div>
 </section>
 
 <section id="assets">
 <h2>四、跨资产映射：看到什么，重点影响什么</h2>
+<div class="table-responsive">
 <table>
 <thead><tr><th>宏观变量</th><th>最相关资产</th><th>典型逻辑</th></tr></thead>
 <tbody>
@@ -110,47 +129,45 @@ tr:last-child td{border-bottom:0} a{color:var(--blue);text-decoration:none} a:ho
 <tr><td>DXY ↑</td><td>BTC / Gold / EM / Commodities</td><td>美元走强通常收紧全球美元金融条件。</td></tr>
 <tr><td>Real Yield ↑</td><td>Gold / BTC / Growth</td><td>真实无风险收益率上升提高资产机会成本。</td></tr>
 <tr><td>HY Spread ↑</td><td>Stocks / BTC / Credit</td><td>信用风险上升，通常是Risk-Off信号。</td></tr>
-<tr><td>Copper/Gold ↑</td><td>Cyclicals / EM / Commodities</td><td>增长预期改善、风险偏好增强。</td></tr>
-<tr><td>PMI ↑</td><td>Industrials / Materials / EM</td><td>制造业周期改善，周期资产通常受益。</td></tr>
-<tr><td>Oil ↑</td><td>Energy / Inflation / Bonds</td><td>需求强劲可能利好周期；供给冲击则可能形成滞胀。</td></tr>
 <tr><td>China Credit Impulse ↑</td><td>China / HK / Copper / Commodities</td><td>信用扩张改善中国及相关商品周期。</td></tr>
-<tr><td>VIX ↑</td><td>Stocks / BTC / Credit</td><td>短期风险厌恶上升；需结合信用市场确认。</td></tr>
-<tr><td>BDI ↑</td><td>Shipping / Commodities / Cyclicals</td><td>商品运输需求或船舶供给紧张；不是纯经济增长指标。</td></tr>
 </tbody>
 </table>
+</div>
 </section>
 
 <section id="workflow">
-<h2>五、全职交易员的实际执行流程</h2>
+<h2>五、全职交易员的实际执行流程 <button class="reset-btn" onclick="resetChecks('daily')">🔄 重置每日</button> <button class="reset-btn" onclick="resetChecks('weekly')">🔄 重置每周</button></h2>
 
 <h3>每日开盘前：15–25分钟</h3>
+<div class="table-responsive">
 <table>
-<thead><tr><th>顺序</th><th>动作</th><th>目的</th></tr></thead>
+<thead><tr><th class="check-col">完成</th><th>顺序</th><th>动作</th><th>目的</th></tr></thead>
 <tbody>
-<tr><td>1</td><td>DXY → US10Y → Real Yield</td><td>先判断美元和利率金融条件。</td></tr>
-<tr><td>2</td><td>VIX → HY Spread</td><td>判断是否存在Risk-Off。</td></tr>
-<tr><td>3</td><td>S&P500 → Nasdaq → Russell 2000</td><td>判断美国风险资产趋势和市场宽度。</td></tr>
-<tr><td>4</td><td>Gold → Oil → Copper</td><td>判断通胀/增长/商品周期。</td></tr>
-<tr><td>5</td><td>BTC → ETF Flow → OI → Funding</td><td>判断BTC价格是否得到现货资金确认，以及杠杆是否拥挤。</td></tr>
-<tr><td>6</td><td>记录一个Macro Regime</td><td>只写：Risk-On / Neutral / Risk-Off + 1~3句理由。</td></tr>
+<tr data-check="d1"><td class="check-col"><input type="checkbox" class="custom-checkbox"></td><td>1</td><td>DXY → US10Y → Real Yield</td><td>先判断美元和利率金融条件。</td></tr>
+<tr data-check="d2"><td class="check-col"><input type="checkbox" class="custom-checkbox"></td><td>2</td><td>VIX → HY Spread</td><td>判断是否存在Risk-Off。</td></tr>
+<tr data-check="d3"><td class="check-col"><input type="checkbox" class="custom-checkbox"></td><td>3</td><td>S&P500 → Nasdaq → Russell 2000</td><td>判断美国风险资产趋势和市场宽度。</td></tr>
+<tr data-check="d4"><td class="check-col"><input type="checkbox" class="custom-checkbox"></td><td>4</td><td>Gold → Oil → Copper</td><td>判断通胀/增长/商品周期。</td></tr>
+<tr data-check="d5"><td class="check-col"><input type="checkbox" class="custom-checkbox"></td><td>5</td><td>BTC → Stablecoin Issuance → OI → Funding</td><td>判断BTC价格是否得到底层流动性确认，以及杠杆是否拥挤。</td></tr>
+<tr data-check="d6"><td class="check-col"><input type="checkbox" class="custom-checkbox"></td><td>6</td><td>记录一个Macro Regime</td><td>只写：Risk-On / Neutral / Risk-Off + 1~3句理由。</td></tr>
 </tbody>
 </table>
+</div>
 
 <h3>每周末：45–90分钟</h3>
+<div class="table-responsive">
 <table>
-<thead><tr><th>模块</th><th>检查内容</th><th>最终输出</th></tr></thead>
+<thead><tr><th class="check-col">完成</th><th>模块</th><th>检查内容</th><th>最终输出</th></tr></thead>
 <tbody>
-<tr><td>Growth</td><td>Global Manufacturing Cycle / PMI / Copper / BDI</td><td>Expansion / Slowdown / Contraction / Recovery</td></tr>
-<tr><td>Liquidity</td><td>Global Liquidity / M2 / Fed BS / TGA / RRP / China Credit</td><td>Liquidity ↑ / → / ↓</td></tr>
-<tr><td>Financial Conditions</td><td>NFCI / HY Spread / DXY / Real Yield</td><td>Loose / Neutral / Tight</td></tr>
-<tr><td>Risk</td><td>VIX / Credit / Cyclical vs Defensive</td><td>Risk-On / Neutral / Risk-Off</td></tr>
-<tr><td>Positioning</td><td>ETF Flow / Futures OI / Funding / Options</td><td>Under-positioned / Neutral / Crowded</td></tr>
-<tr><td>Assets</td><td>BTC / Nasdaq / S&P / A股 / 港股 / Gold / Oil / Copper</td><td>强弱排名 + 重点观察资产</td></tr>
-<tr><td>Events</td><td>下周FOMC/CPI/NFP/PMI/央行/财报</td><td>事件风险清单</td></tr>
+<tr data-check="w1"><td class="check-col"><input type="checkbox" class="custom-checkbox"></td><td>Growth</td><td>Global Manufacturing Cycle / PMI / Copper / BDI</td><td>Expansion / Slowdown / Contraction / Recovery</td></tr>
+<tr data-check="w2"><td class="check-col"><input type="checkbox" class="custom-checkbox"></td><td>Liquidity</td><td>Global Liquidity / M2 / Fed BS / TGA / RRP / China Credit</td><td>Liquidity ↑ / → / ↓</td></tr>
+<tr data-check="w3"><td class="check-col"><input type="checkbox" class="custom-checkbox"></td><td>Financial Conditions</td><td>NFCI / HY Spread / DXY / Real Yield</td><td>Loose / Neutral / Tight</td></tr>
+<tr data-check="w4"><td class="check-col"><input type="checkbox" class="custom-checkbox"></td><td>Positioning</td><td>ETF Flow / Futures OI / Funding / Stablecoin Net</td><td>Under-positioned / Neutral / Crowded</td></tr>
+<tr data-check="w5"><td class="check-col"><input type="checkbox" class="custom-checkbox"></td><td>输出状态卡</td><td>Best Asset / Worst Asset / Next Week Risk</td><td>形成下周交易计划</td></tr>
 </tbody>
 </table>
+</div>
 
-<div class="note">
+<div class="note" style="margin-top:20px">
 <b>最终每周只写一张“市场状态卡”：</b><br>
 Growth：Expansion / Slowdown / Contraction / Recovery<br>
 Liquidity：Expanding / Neutral / Contracting<br>
@@ -161,10 +178,102 @@ Best Asset：____<br>
 Worst Asset：____<br>
 Next Week Risk：____
 </div>
+</section>
 
 <div class="footer">
-说明：链接优先使用官方数据源或成熟数据平台；部分MacroMicro页面包含其自有/组合指标，适合做周期观察，不应视为官方统计口径。资产价格与宏观变量之间不是稳定的机械因果关系，交易时应结合价格结构、估值、仓位和事件风险。
+说明：链接优先使用官方数据源或成熟数据平台；部分MacroMicro页面包含其自有/组合指标，适合做周期观察，不应视为官方统计口径。资产价格与宏观变量之间不是稳定的机械因果关系，交易时应结合价格结构、估值、仓位和事件风险。<br>
+<span class="small">最后更新：2026年8月 | 建议使用 Chrome / Edge 浏览器。按 Ctrl+P (或 Cmd+P) 可打印为干净的白底黑字版本（自动隐藏搜索框和复选框）。</span>
 </div>
 </div>
+
+<!-- JavaScript 交互逻辑 -->
+<script>
+// 1. 全局实时搜索过滤
+document.getElementById('globalSearch').addEventListener('input', function(e) {
+    const term = e.target.value.toLowerCase().trim();
+    const tables = document.querySelectorAll('table');
+    
+    tables.forEach(table => {
+        const rows = table.querySelectorAll('tbody tr');
+        let hasVisibleRow = false;
+        
+        rows.forEach(row => {
+            const text = row.textContent.toLowerCase();
+            if (term === '' || text.includes(term)) {
+                row.style.display = '';
+                hasVisibleRow = true;
+            } else {
+                row.style.display = 'none';
+            }
+        });
+        
+        // 如果整个表格都没有匹配项，可以选择隐藏表头，这里保持表头显示以维持结构
+    });
+});
+
+// 2. 打卡状态 LocalStorage 管理
+const STORAGE_KEY = 'macro_tracker_checks_v2';
+
+function loadChecks() {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (!saved) return;
+    
+    const data = JSON.parse(saved);
+    document.querySelectorAll('tr[data-check]').forEach(row => {
+        const id = row.getAttribute('data-check');
+        const checkbox = row.querySelector('input[type="checkbox"]');
+        if (checkbox && data[id]) {
+            checkbox.checked = true;
+        }
+    });
+}
+
+function saveChecks() {
+    const data = {};
+    document.querySelectorAll('tr[data-check]').forEach(row => {
+        const id = row.getAttribute('data-check');
+        const checkbox = row.querySelector('input[type="checkbox"]');
+        if (checkbox) {
+            data[id] = checkbox.checked;
+        }
+    });
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+}
+
+// 绑定复选框事件
+document.querySelectorAll('.custom-checkbox').forEach(cb => {
+    cb.addEventListener('change', saveChecks);
+});
+
+// 重置功能
+function resetChecks(type) {
+    if (!confirm(`确定要重置${type === 'daily' ? '每日' : '每周'}的打卡状态吗？`)) return;
+    
+    document.querySelectorAll('tr[data-check]').forEach(row => {
+        const id = row.getAttribute('data-check');
+        if (id.startsWith(type === 'daily' ? 'd' : 'w')) {
+            const checkbox = row.querySelector('input[type="checkbox"]');
+            if (checkbox) checkbox.checked = false;
+        }
+    });
+    saveChecks();
+}
+
+// 页面加载时恢复状态
+document.addEventListener('DOMContentLoaded', loadChecks);
+
+// 3. 导航平滑滚动偏移 (防止被 sticky nav 遮挡)
+document.querySelectorAll('.nav a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+            const offset = 80; // 导航栏高度
+            const targetPosition = target.getBoundingClientRect().top + window.pageYOffset - offset;
+            window.scrollTo({ top: targetPosition, behavior: 'smooth' });
+        }
+    });
+});
+</script>
 </body>
 </html>
